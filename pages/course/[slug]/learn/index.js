@@ -51,8 +51,8 @@ const CourseLearningPage = () => {
   }, [dispatch, profile?.enrolledCourses, course?._id]);
 
   useEffect(() => {
-    if (success && !chapterItem) {
-      setChapterItem(course.curriculum?.[0].content?.[0]);
+    if (success && !chapterItem && course.curriculum?.[0]?.content?.[0]) {
+      setChapterItem(course.curriculum[0].content[0]);
     }
   }, [course?.curriculum, success, chapterItem]);
 

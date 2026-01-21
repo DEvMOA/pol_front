@@ -1,19 +1,19 @@
-import React, { useState } from 'react';
-import { useRouter } from 'next/router';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useState } from "react";
+import { useRouter } from "next/router";
+import { useDispatch, useSelector } from "react-redux";
 
-import Avatar from '@mui/material/Avatar';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import Divider from '@mui/material/Divider';
-import Settings from '@mui/icons-material/Settings';
-import Logout from '@mui/icons-material/Logout';
-import CastForEducationIcon from '@mui/icons-material/CastForEducation';
+import Avatar from "@mui/material/Avatar";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import Divider from "@mui/material/Divider";
+import Settings from "@mui/icons-material/Settings";
+import Logout from "@mui/icons-material/Logout";
+import CastForEducationIcon from "@mui/icons-material/CastForEducation";
 
-import { getInitials } from 'src/utils';
-import { logout } from 'redux/slice/auth';
-import { becomeInstructor } from 'redux/slice/instructor';
+import { getInitials } from "src/utils";
+import { logout } from "redux/slice/auth";
+import { becomeInstructor } from "redux/slice/instructor";
 
 export default function AccountMenu() {
   const dispatch = useDispatch();
@@ -24,30 +24,39 @@ export default function AccountMenu() {
 
   const { profile } = useSelector((state) => state.auth);
   const { profile: instructorProfile } = useSelector(
-    (state) => state.instructor
+    (state) => state.instructor,
   );
 
   const handleBecomeInstructor = () => {
     dispatch(becomeInstructor());
   };
 
+  const isInstructor =
+    profile?.role &&
+    Array.isArray(profile.role) &&
+    profile.role.includes("Instructor");
+  const isAdmin =
+    profile?.role &&
+    Array.isArray(profile.role) &&
+    profile.role.includes("Admin");
+
   const menus =
-    profile?.role.includes('Instructor') || instructorProfile
+    isInstructor || instructorProfile
       ? [
           {
             icon: Settings,
-            label: 'Settings',
+            label: "Settings",
           },
         ]
       : [
           {
             icon: CastForEducationIcon,
-            label: 'Become an Instructor',
+            label: "Become an Instructor",
             handleClick: handleBecomeInstructor,
           },
           {
             icon: Settings,
-            label: 'Settings',
+            label: "Settings",
           },
         ];
 
@@ -61,14 +70,14 @@ export default function AccountMenu() {
 
   const handleLogout = () => {
     dispatch(logout());
-    router.push('/');
+    router.push("/");
   };
 
   return (
     <React.Fragment>
       <Avatar
         alt={profile?.name}
-        className='cursor-pointer'
+        className="cursor-pointer"
         onMouseOver={handleClick}
       >
         {profile && getInitials(profile.name)}
@@ -82,31 +91,31 @@ export default function AccountMenu() {
         PaperProps={{
           elevation: 0,
           sx: {
-            overflow: 'visible',
-            filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
+            overflow: "visible",
+            filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
             mt: 1.5,
-            '& .MuiAvatar-root': {
+            "& .MuiAvatar-root": {
               width: 32,
               height: 32,
               ml: -0.5,
               mr: 1,
             },
-            '&:before': {
+            "&:before": {
               content: '""',
-              display: 'block',
-              position: 'absolute',
+              display: "block",
+              position: "absolute",
               top: 0,
               right: 14,
               width: 10,
               height: 10,
-              bgcolor: 'background.paper',
-              transform: 'translateY(-50%) rotate(45deg)',
+              bgcolor: "background.paper",
+              transform: "translateY(-50%) rotate(45deg)",
               zIndex: 0,
             },
           },
         }}
-        transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-        anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+        transformOrigin={{ horizontal: "right", vertical: "top" }}
+        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
       >
         <MenuItem>
           <Avatar /> My account
@@ -125,7 +134,7 @@ export default function AccountMenu() {
 
         <MenuItem onClick={handleLogout}>
           <ListItemIcon>
-            <Logout fontSize='small' />
+            <Logout fontSize="small" />
           </ListItemIcon>
           Logout
         </MenuItem>
